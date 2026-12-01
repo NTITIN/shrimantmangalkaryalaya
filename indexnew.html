@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>श्रीमंत मंगल कार्यालय</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        :root {
+            --primary: #ffb703;
+            --secondary: #fb8500;
+            --dark: #1a1a1a;
+            --light: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            background: linear-gradient(90deg, #1a1a1a, #333);
+            color: white;
+            padding: 6px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1050;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(0,0,0,0.92);
+            top: 36px;
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .navbar-brand img {
+            object-fit: contain;
+        }
+
+        /* MAIN SLIDER */
+
+        .mySwiper {
+            width: 100%;
+            height: 80vh;
+            margin-top: 90px;
+        }
+
+        .mySwiper .swiper-slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .mySwiper .swiper-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,0.55),
+                transparent 65%
+            );
+        }
+
+        .slider-text {
+            position: absolute;
+            bottom: 15%;
+            left: 8%;
+            right: 5%;
+            color: white;
+            z-index: 2;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .slider-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .slider-text p {
+            font-size: 1.2rem;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #ffb703 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #ffb703 !important;
+        }
+
+        /* BUSINESS SECTION */
+
+        .business-card {
+            border-radius: 15px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            height: 100%;
+            border: none;
+        }
+
+        .business-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .business-card h4 {
+            color: #fb8500;
+            font-weight: bold;
+        }
+
+        /* VIDEO SECTION */
+
+        .video-section video {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #000;
+        }
+
+        /* GALLERY */
+
+        .gallerySwiper {
+            width: 100%;
+            height: auto;
+            padding-bottom: 45px;
+        }
+
+        .gallerySwiper .swiper-slide {
+            height: auto;
+        }
+
+        .gallery-item {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.04);
+        }
+
+        .gallerySwiper .swiper-button-next,
+        .gallerySwiper .swiper-button-prev {
+            top: 45%;
+        }
+
+        /* ENQUIRY */
+
+        #enquiry {
+            background: linear-gradient(180deg, #fb8500, #ffb703);
+            border-radius: 15px;
+            color: white;
+        }
+
+        /* CONTACT */
+
+        #contact a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+        }
+
+        #contact a:hover {
+            color: #fb8500;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #000;
+            color: #bbb;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            text-decoration: none;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .mySwiper {
+                height: 60vh;
+                margin-top: 90px;
+            }
+
+            .slider-text {
+                bottom: 12%;
+                left: 6%;
+            }
+
+            .slider-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .slider-text p {
+                font-size: 1rem;
+            }
+
+            .gallery-item {
+                height: 170px;
+            }
+
+            .top-bar {
+                font-size: 12px;
+            }
+
+            .navbar-brand {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <div>
+                <i class="fa-solid fa-user-tie"></i>
+                मालक:
+
+                <strong>
+                    रोहिदास धुमाळ
+
+                    <a href="tel:+917507265266" style="color:white;">
+                        <small>+91 7507265266</small>
+                    </a>
+                </strong>
+            </div>
+
+            <a href="newlogin.php" class="btn btn-sm btn-warning fw-semibold">
+                <i class="fa-solid fa-right-to-bracket me-1"></i>
+                लॉगिन
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+
+        <div class="container">
+
+            <a class="navbar-brand text-warning d-flex align-items-center" href="#">
+
+                <img src="img/logo.png"
+                     alt="Logo"
+                     height="50"
+                     width="50"
+                     class="me-2">
+
+                <span>श्रीमंत मंगल कार्यालय</span>
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">मुख्यपृष्ठ</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">आमच्याविषयी</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">गॅलरी</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#video">व्हिडिओ</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">संपर्क</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN IMAGE SLIDER -->
+
+    <div class="swiper mySwiper">
+
+        <div class="swiper-wrapper">
+
+            <!-- UPLOADED IMAGE 1: MAIN BUILDING -->
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/mangal-karyalay.jpg');">
+
+                <div class="slider-text">
+
+                    <h1>श्रीमंत मंगल कार्यालय</h1>
+
+                    <p>
+                        तुमच्या प्रत्येक खास क्षणासाठी सुंदर आणि भव्य आयोजन
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- UPLOADED IMAGE 2: WEDDING CEREMONY -->
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/ceremony.jpg');">
+
+                <div class="slider-text">
+
+                    <h1>मंगलमय विवाह सोहळा</h1>
+
+                    <p>
+                        आपल्या प्रत्येक शुभकार्याचा आनंद द्विगुणित करा
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- UPLOADED IMAGE 3: NIGHT BUILDING -->
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/night-building.jpg');">
+
+                <div class="slider-text">
+
+                    <h1>भव्य आणि आकर्षक वास्तू</h1>
+
+                    <p>
+                        सुंदर सजावट, उत्तम सुविधा आणि अविस्मरणीय अनुभव
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXISTING SLIDER IMAGES -->
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/slider2.jpeg');">
+            </div>
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/slider-1 (2).jpg');">
+            </div>
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/slider-1 (1).jpeg');">
+            </div>
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/slider-1 (3).jpeg');">
+            </div>
+
+
+            <!-- BABY SHOWER -->
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/babyshower.jpeg');">
+
+                <div class="slider-text">
+
+                    <h1>बेबी शॉवर</h1>
+
+                    <p>
+                        तुमचे खास क्षण सुंदरतेने साजरे करा
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="swiper-slide"
+                 style="background-image:url('img/header-3.jpeg');">
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next hero-next"></div>
+
+        <div class="swiper-button-prev hero-prev"></div>
+
+        <div class="swiper-pagination hero-pagination"></div>
+
+    </div>
+
+
+    <!-- BUSINESS SECTION -->
+
+    <section id="about" class="container text-center my-5">
+
+        <h2 class="mb-4 fw-bold">
+            श्रीमंत मंगल कार्यालयातील व्यवसाय
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card business-card p-3">
+
+                    <h4>महाराजा पॅलेस</h4>
+
+                    <p>
+                        भव्य विवाह, वाढदिवस, समारंभ आणि कार्यक्रमांसाठी
+                        प्रशस्त व आकर्षक हॉल.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card business-card p-3">
+
+                    <h4>परम एम्पायर्स</h4>
+
+                    <p>
+                        भव्य डेकोरेशन, लाइटिंग आणि साऊंड सिस्टीमसह
+                        तुमचा कार्यक्रम अविस्मरणीय बनवा.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card business-card p-3">
+
+                    <h4>परम इव्हेंट्स</h4>
+
+                    <p>
+                        लग्न, कॉर्पोरेट इव्हेंट्स, बर्थडे पार्टीसाठी
+                        प्रोफेशनल इव्हेंट मॅनेजमेंट सेवा.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="card business-card p-3">
+
+                    <h4>डीजे आणि लाइट्स</h4>
+
+                    <p>
+                        अत्याधुनिक साउंड, डीजे सिस्टीम आणि लाइटिंग
+                        सेटअप प्रत्येक प्रसंगासाठी उपलब्ध.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="card business-card p-3">
+
+                    <h4>परम गाडी व खुर्ची केंद्र</h4>
+
+                    <p>
+                        विविध समारंभांसाठी गाडी, खुर्ची, टेबल
+                        आणि इतर साहित्य भाड्याने उपलब्ध.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIDEO SECTION -->
+
+    <section id="video"
+             class="container my-5 text-center video-section">
+
+        <h2 class="mb-4 fw-bold">
+            कार्यक्रमांची झलक
+        </h2>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <video controls preload="metadata">
+                    <source src="img/video-1.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="col-md-4">
+                <video controls preload="metadata">
+                    <source src="img/video-2.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="col-md-4">
+                <video controls preload="metadata">
+                    <source src="img/video-3.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="col-md-4">
+                <video controls preload="metadata">
+                    <source src="img/video4.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTO GALLERY -->
+
+    <section id="gallery" class="container my-5 text-center">
+
+        <h2 class="mb-4 fw-bold">
+            फोटो गॅलरी
+        </h2>
+
+        <div class="swiper gallerySwiper">
+
+            <div class="swiper-wrapper">
+
+
+                <!-- GALLERY SLIDE 1: NEW UPLOADED IMAGES -->
+
+                <div class="swiper-slide">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3 col-6">
+
+                            <img src="img/mangal-karyalay.jpg"
+                                 class="gallery-item"
+                                 alt="श्रीमंत मंगल कार्यालय">
+
+                        </div>
+
+                        <div class="col-md-3 col-6">
+
+                            <img src="img/ceremony.jpg"
+                                 class="gallery-item"
+                                 alt="विवाह सोहळा">
+
+                        </div>
+
+                        <div class="col-md-3 col-6">
+
+                            <img src="img/night-building.jpg"
+                                 class="gallery-item"
+                                 alt="मंगल कार्यालय रात्रीचे दृश्य">
+
+                        </div>
+
+                        <div class="col-md-3 col-6">
+
+                            <img src="img/slider2.jpeg"
+                                 class="gallery-item"
+                                 alt="कार्यक्रम">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GALLERY SLIDE 2 -->
+
+                <div class="swiper-slide">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (1).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/slider-1 (1).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/slider-1 (2).jpg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/slider-1 (3).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GALLERY SLIDE 3 -->
+
+                <div class="swiper-slide">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (4).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (5).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (6).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (7).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GALLERY SLIDE 4 -->
+
+                <div class="swiper-slide">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (8).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (9).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (10).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (11).jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GALLERY SLIDE 5 -->
+
+                <div class="swiper-slide">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (12).jpg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/img1 (13).jpg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/babyshower.jpeg" class="gallery-item" alt="बेबी शॉवर">
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <img src="img/header-3.jpeg" class="gallery-item" alt="कार्यक्रम फोटो">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- GALLERY CONTROLS -->
+
+            <div class="swiper-button-next gallery-next"></div>
+
+            <div class="swiper-button-prev gallery-prev"></div>
+
+            <div class="swiper-pagination gallery-pagination"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENQUIRY AND FEEDBACK FORM -->
+
+    <section id="enquiry"
+             class="container text-center my-5 p-5">
+
+        <h2 class="mb-4 fw-bold">
+            चौकशी व अभिप्राय फॉर्म
+        </h2>
+
+        <p class="fs-5 mb-4">
+            आपला मौल्यवान अभिप्राय व चौकशी आम्हाला कळवा!
+        </p>
+
+        <form class="row g-3 justify-content-center"
+              method="POST"
+              action="enquiry_feedback_submit.php">
+
+
+            <div class="col-md-5">
+
+                <input type="text"
+                       name="name"
+                       class="form-control p-3"
+                       placeholder="पूर्ण नाव"
+                       required>
+
+            </div>
+
+
+            <div class="col-md-5">
+
+                <input type="tel"
+                       name="mobile"
+                       class="form-control p-3"
+                       placeholder="मोबाईल नंबर"
+                       required>
+
+            </div>
+
+
+            <div class="col-md-5">
+
+                <input type="email"
+                       name="email"
+                       class="form-control p-3"
+                       placeholder="ईमेल आयडी (ऐच्छिक)">
+
+            </div>
+
+
+            <div class="col-md-5">
+
+                <select name="type"
+                        class="form-select p-3"
+                        required>
+
+                    <option value="" selected disabled>
+                        फॉर्म प्रकार निवडा
+                    </option>
+
+                    <option value="कार्यक्रम चौकशी">
+                        कार्यक्रम चौकशी
+                    </option>
+
+                    <option value="अभिप्राय">
+                        अभिप्राय
+                    </option>
+
+                    <option value="इतर">
+                        इतर
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-10">
+
+                <textarea name="message"
+                          class="form-control p-3"
+                          rows="4"
+                          placeholder="आपला संदेश / अभिप्राय लिहा..."
+                          required></textarea>
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <button type="submit"
+                        class="btn btn-dark px-4 py-2 fw-semibold rounded-3">
+
+                    <i class="fa-solid fa-paper-plane me-2"></i>
+
+                    पाठवा
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact" class="container my-5 text-center">
+
+        <h2 class="mb-3 fw-bold">
+            संपर्क साधा
+        </h2>
+
+        <p>
+            आपल्या स्वप्नातील कार्यक्रमाचे नियोजन आजच करा!
+        </p>
+
+        <p>
+            <i class="fa-solid fa-phone text-warning"></i>
+
+            <a href="tel:+917507265266">
+                +91 7507265266
+            </a>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-envelope text-warning"></i>
+
+            <a href="mailto:paramevents@gmail.com">
+                paramevents@gmail.com
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Designed by
+
+            <a href="tel:+919834842218" class="text-warning">
+                नितीन राहणे (📞 9834842218)
+            </a>
+        </p>
+
+        <p>
+            © 2025 श्रीमंत मंगल कार्यालय - सर्व हक्क राखीव.
+        </p>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- SWIPER JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+    <!-- INITIALIZE SLIDERS -->
+
+    <script>
+
+        /* MAIN HOMEPAGE SLIDER */
+
+        const heroSwiper = new Swiper(".mySwiper", {
+
+            loop: true,
+
+            speed: 1000,
+
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false
+            },
+
+            pagination: {
+                el: ".hero-pagination",
+                clickable: true
+            },
+
+            navigation: {
+                nextEl: ".hero-next",
+                prevEl: ".hero-prev"
+            },
+
+            effect: "fade",
+
+            fadeEffect: {
+                crossFade: true
+            }
+
+        });
+
+
+        /* PHOTO GALLERY SLIDER */
+
+        const gallerySwiper = new Swiper(".gallerySwiper", {
+
+            loop: true,
+
+            slidesPerView: 1,
+
+            spaceBetween: 20,
+
+            speed: 800,
+
+            pagination: {
+                el: ".gallery-pagination",
+                clickable: true
+            },
+
+            navigation: {
+                nextEl: ".gallery-next",
+                prevEl: ".gallery-prev"
+            },
+
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
